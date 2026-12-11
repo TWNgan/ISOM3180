@@ -9,6 +9,7 @@ HKUST **ISOM3180 Telecommunications and Computer Networking Management** 嘅個�
 ## Final 溫習站內容（`final/`）
 | 部分 | 說明 |
 |---|---|
+| ⏱️ 2 小時 80 分衝刺 | 時間唔夠淨係讀呢頁：magic table → subnetting 6 招 → 幅圖填 IP → M4 十條 → M5 七條 → 官方 47 題，每段有時間表同自測 |
 | 🎯 考試攻略 · ⚡ Cheat Sheet | 範圍、兩份 paper、教授話會考 / 唔考嘅嘢、開考要寫嘅 magic table、官方 47 題答案速查 |
 | 📘📗📙📕 筆記 | M4-A IPv4 · NAT · DHCP · M4-B DNS · ARP · Gateway · Routing · M5 TCP / UDP · M6 Subnetting |
 | ✏️ Short Answer 必殺技 · 🧮 題庫詳解 | 幅圖填 IP、IP / MAC 逐跳、NAT、SEQ / ACK table、valid configuration；Subnet question bank 7 題 |
@@ -34,7 +35,7 @@ HKUST **ISOM3180 Telecommunications and Computer Networking Management** 嘅個�
 
 ## Repo 結構
 ```
-index.html, assets/      # Midterm 網站（GitHub Pages 直接由 main branch root 發佈）
+index.html, assets/      # Midterm 網站（GitHub Pages 由 gh-pages branch root 發佈，gh-pages 跟住 main）
 img/                     # 課堂 slides 截圖同 review questions 附圖
 notes/*.md               # Midterm Markdown 筆記原稿
 final/                   # Final 網站（同樣結構：index.html, assets/, img/, notes/*.md）

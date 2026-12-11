@@ -29,6 +29,7 @@
   const NAV = [
     { h: '開始' },
     { href: '#/', icon: '🏠', text: '主頁 & 溫習路線', key: 'home' },
+    { href: '#/page/sprint', icon: '⏱️', text: '2 小時 80 分衝刺（時間唔夠睇呢頁）', page: 'sprint' },
     { href: '#/page/strategy', icon: '🎯', text: '考試攻略（Final）', page: 'strategy' },
     { href: '#/page/cheatsheet', icon: '⚡', text: '考前 Cheat Sheet', page: 'cheatsheet' },
     { h: '筆記（繁中 + English keywords）' },
@@ -136,6 +137,7 @@
         <span class="pill">📅 12 Dec（六）12:30</span><span class="pill">🏫 Art Hall（Starbucks 隔籬）</span><span class="pill">📝 MC（Quiz 22%）+ Short Answer（Final 28%）</span><span class="pill">📚 M4 · M5 · M6（M7 唔考）</span>
         <p class="hero-note">⚠️ 日期 / 時間 / 地點係教授 12 Nov 堂上口頭講（錄音，冇講考幾耐），入場前請喺 ARO / Canvas double-check。</p>
       </section>
+      <a class="card sprint-card" href="#/page/sprint"><h3>⏱️ 時間唔夠？2 小時 80 分衝刺 ${studied.includes('sprint') ? '✅' : ''}</h3><p>一頁過：magic table → subnetting 6 招 → 幅圖填 IP → M4 十條 → M5 七條 → 官方 47 題。每個 block 有時間表同自測（撳開睇答案）。</p></a>
       <div class="grid">
         <div class="card"><h3>📖 筆記進度</h3><div class="stat">${studied.length} / ${D.pages.length}</div><p>每頁底部撳「標記為已溫習」</p></div>
         <div class="card"><h3>✍️ 官方 Review Q</h3><div class="stat">${bestTxt('official')}</div><p>額外練習：${bestTxt('extra')} · 模擬：${bestTxt('mixed')}</p></div>

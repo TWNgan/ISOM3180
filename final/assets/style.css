@@ -308,3 +308,12 @@ svg.assign { min-width: 460px; max-width: 980px; margin: 0 auto; }
 /* keep wide tables/diagrams scrolling inside their own boxes instead of widening the page */
 .trainer { grid-template-columns: minmax(0, 1fr); }
 .trainer > *, .qcard { min-width: 0; }
+
+/* 2-hour sprint page: self-test answers + home card */
+.content details.ans { margin: 10px 0 16px; border: 1px solid var(--border); border-left: 4px solid var(--good); border-radius: 10px; padding: 8px 14px; background: var(--good-soft); }
+.content details.ans > summary { cursor: pointer; font-weight: 700; color: var(--good); }
+.content details.ans[open] > summary { margin-bottom: 6px; }
+.sprint-card { display: block; margin: 16px 0 4px; border: 2px solid #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, .14), transparent 70%), var(--panel); color: var(--text); }
+.sprint-card:hover { text-decoration: none; border-color: #d97706; }
+.sprint-card h3 { margin: 0 0 4px; font-size: 19px; }
+.sprint-card p { margin: 0; color: var(--muted); }
