@@ -132,7 +132,7 @@
       <section class="hero">
         <h1>ISOM3180 Final 溫習站</h1>
         <p>Telecommunications and Computer Networking Management · Module 4 · 5 · 6</p>
-        <p><b>${countdownText()}</b></p>
+        <p><b class="cd-live">${countdownText()}</b></p>
         <span class="pill">📅 12 Dec（六）12:30</span><span class="pill">🏫 Art Hall（Starbucks 隔籬）</span><span class="pill">📝 MC（Quiz 22%）+ Short Answer（Final 28%）</span><span class="pill">📚 M4 · M5 · M6（M7 唔考）</span>
         <p class="hero-note">⚠️ 日期 / 時間 / 地點係教授 12 Nov 堂上口頭講（錄音，冇講考幾耐），入場前請喺 ARO / Canvas double-check。</p>
       </section>
@@ -414,7 +414,7 @@
         <div class="qmeta">${esc(S.TYPES[SB.qt].title)}</div>
         <div class="qtext">${q.prompt}</div>
         ${body}
-        ${SB.checked ? `<div class="explain ${allOk ? 'ok' : 'no'}"><div class="verdict">${allOk ? '✅ 全啱！' : (SB.revealed ? '👀 答案（今次當錯）' : '❌ 有錯 —— 綠色 ✔ 係正確答案')}</div>${q.solution}</div>` : ''}
+        ${SB.checked ? `<div class="explain ${allOk ? 'ok' : 'no'}"><div class="verdict">${SB.revealed ? '👀 答案（今次當錯）' : (allOk ? '✅ 全啱！' : '❌ 有錯 —— 綠色 ✔ 係正確答案')}</div>${q.solution}</div>` : ''}
         <div class="qnav">
           ${!SB.checked && !q.mc ? '<button class="btn" id="sbReveal">👀 顯示答案</button><button class="btn primary" id="sbCheck">對答案 ✓</button>' : '<span></span>'}
           ${SB.checked ? '<button class="btn primary" id="sbNext">下一題 →</button>' : ''}
@@ -494,7 +494,7 @@
 
   // ---------------------------------------------------------------- assign addresses on a diagram
   let AS = null;
-  function asNew(mode) { AS = { mode, sc: T.newAssign(mode), vals: {}, res: null, model: false }; }
+  function asNew(mode) { AS = { mode, sc: T.newAssign(mode), vals: {}, res: null, model: false, filled: false }; }
   function assignTrainer(mode) {
     if (mode && (!AS || AS.mode !== mode) && ['classful', 'subnet'].includes(mode)) asNew(mode);
     if (!AS) asNew('classful');
@@ -525,7 +525,7 @@
       : `你只有一個 Class C network <code>${sc.plan.start}</code>。Subnet 佢（用<b>最少 bits</b>，即每個 subnet hosts 最多），然後幫<b>每個 interface 同 PC</b> 分配 IP、subnet mask、default gateway。`;
     let verdict = '';
     if (r) {
-      verdict = `<div class="explain ${r.all ? 'ok' : 'no'}"><div class="verdict">${r.all ? '✅ 全部正確！' : `❌ 有 ${Object.values(r.res).filter((x) => !x).length} 格錯（紅色）`}</div>
+      verdict = `<div class="explain ${r.all ? 'ok' : 'no'}"><div class="verdict">${r.all ? (AS.filled ? '👀 示範答案（今次當錯）' : '✅ 全部正確！') : `❌ 有 ${Object.values(r.res).filter((x) => !x).length} 格錯（紅色）`}</div>
         ${r.errs.length ? `<ul>${r.errs.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
         <ul><li>數 networks：<b>每個 router interface = 1 個 network（broadcast domain）</b>，router 之間嘅 serial link 都係 1 個 network → 呢幅圖 = <b>${sc.need}</b> 個。</li>
         ${sc.plan.mode === 'subnet' ? `<li>2<sup>n</sup> ≥ ${sc.need} → n = <b>${sc.plan.bits}</b> → /${p} = <code>${S.maskStr(p)}</code>，block size ${sc.plan.block}，每個 subnet ${S.hostsOf(p)} 個 hosts。</li>` : ''}
@@ -563,13 +563,13 @@
         res.res.mask = S.parseMask(AS.vals.mask) === p;
       }
       res.all = Object.values(res.res).every(Boolean);
-      AS.res = res; statBump('assignStats', AS.mode, res.all); assignTrainer();
+      AS.res = res; statBump('assignStats', AS.mode, res.all && !AS.filled); assignTrainer();
     };
     bindInputs(AS.vals, check);
     $('#asCheck').onclick = check;
-    $('#asClear').onclick = () => { AS.vals = {}; AS.res = null; assignTrainer(); };
+    $('#asClear').onclick = () => { AS.vals = {}; AS.res = null; AS.filled = false; assignTrainer(); };
     $('#asFill').onclick = () => {
-      AS.vals = Object.assign({}, model, { need: String(sc.need) });
+      AS.vals = Object.assign({}, model, { need: String(sc.need) }); AS.filled = true;
       if (sc.plan.mode === 'subnet') { AS.vals.bits = String(sc.plan.bits); AS.vals.mask = S.maskStr(p); }
       sc.segs.forEach((s, i) => { if (s.type === 'lan') s.pcs.forEach((pc, j) => { AS.vals[`m${i}_${j}`] = S.maskStr(p); AS.vals[`gw${i}_${j}`] = model['r' + i]; }); });
       AS.res = null; assignTrainer();
@@ -794,7 +794,7 @@
     const v = e.target.value;
     searchTimer = setTimeout(() => { if (v.trim()) location.hash = '#/search/' + encodeURIComponent(v); }, 300);
   });
-  const tick = () => { $('#countdown').textContent = countdownText(); };
+  const tick = () => { const t = countdownText(); $('#countdown').textContent = t; $$('.cd-live').forEach((el) => { el.textContent = t; }); };
   tick(); setInterval(tick, 30000);
 
   window.addEventListener('hashchange', route);

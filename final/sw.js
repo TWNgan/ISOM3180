@@ -2,7 +2,7 @@
    and keeps serving the saved copy if the site itself goes away (404 after the repo turns private). */
 // Cache storage is shared with the midterm site on the same origin: only ever delete this site's own old caches.
 const OWN = 'isom3180-final-';
-const CACHE = 'isom3180-final-mxj1igz2';
+const CACHE = 'isom3180-final-mxj2xopj';
 const ASSETS = [
  "./",
  "index.html",
